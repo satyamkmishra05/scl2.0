@@ -72,7 +72,7 @@ const Footer = () => {
       </div>
 
       <div className="credit">
-        Copyright © 2025. All Rights Reserved. | &nbsp;<b><a href="#home">SCL Infotech</a></b>
+        Copyright © 2025. All Rights Reserved. &nbsp;<b><a href="#home">SCL Infotech</a></b>
       </div>
     </footer>
   );

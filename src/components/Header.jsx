@@ -62,9 +62,7 @@ const Header = () => {
 
   return (
     <>
-      <header
-        className={`header ${isMobileNavOpen ? "expanded" : ""}`}
-      >
+      <header className={`header ${isMobileNavOpen ? "expanded" : ""}`}>
         <Link to="/#home" id="logoLink" className="logo" smooth>
           <img src={logo} alt="SCL Infotech Logo" />
         </Link>
@@ -100,108 +98,39 @@ const Header = () => {
                 about
               </Link>
             </li>
-            <li ref={dropdownRef} className="dropdown" style={{ position: "relative" }}>
-  <style>{`
-    .dropdown .dropdown-toggle {
-      color: #fff;
-      font-weight: 600;
-      font-size: 1.1rem;
-      text-decoration: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0.5rem 0;
-      transition: color 0.3s ease;
-    }
 
-    .dropdown .dropdown-toggle:hover,
-    .dropdown .dropdown-toggle.active {
-      color: black;
-    }
+            <li ref={dropdownRef} className="dropdown">
+              <Link
+                to="#"
+                className={`dropdown-toggle ${isDropdownOpen ? "active" : ""}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsDropdownOpen(!isDropdownOpen);
+                }}
+              >
+                Why SCL <span className="arrow">▾</span>
+              </Link>
 
-    .dropdown .dropdown-menu {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      margin-top: 10px;
-      background-color: #1e1e2f; /* Solid background */
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      z-index: 999;
-      min-width: 180px;
-      padding: 0.3rem 0;
-    }
-
-    .dropdown .dropdown-menu li {
-      margin: 0;
-      padding: 0;
-    }
-
-    .dropdown .dropdown-menu li a {
-      display: block;
-      padding: 10px 18px;
-      color: #fff;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-
-    .dropdown .dropdown-menu li a:hover {
-      background-color: #34344a;
-      color: black;
-    }
-
-    .dropdown .arrow {
-      font-size: 0.8rem;
-      transition: transform 0.2s ease;
-    }
-
-    .dropdown .dropdown-toggle.active .arrow {
-      transform: rotate(180deg);
-    }
-
-    @media (max-width: 768px) {
-      .dropdown .dropdown-menu {
-        position: static;
-        box-shadow: none;
-        margin-top: 0;
-        background: #1e1e2f;
-      }
-    }
-  `}</style>
-
-  <Link
-    to="#"
-    className={`dropdown-toggle ${isDropdownOpen ? "active" : ""}`}
-    onClick={(e) => {
-      e.preventDefault(); // prevent page jump
-      setIsDropdownOpen(!isDropdownOpen);
-    }}
-  >
-    Why SCL <span className="arrow">▾</span>
-  </Link>
-
-  {isDropdownOpen && (
-    <ul className="dropdown-menu">
-      <li>
-        <Link smooth to="/#team" onClick={() => setIsDropdownOpen(false)}>
-          Teams
-        </Link>
-      </li>
-      <li>
-        <Link smooth to="/#service" onClick={() => setIsDropdownOpen(false)}>
-          Services
-        </Link>
-      </li>
-      <li>
-        <Link smooth to="/#client-feedback" onClick={() => setIsDropdownOpen(false)}>
-          Client Feedbacks
-        </Link>
-      </li>
-    </ul>
-  )}
-</li>
+              {isDropdownOpen && (
+                <ul className="dropdown-menu">
+                  <li>
+                    <Link smooth to="/#team" onClick={() => setIsDropdownOpen(false)}>
+                      Teams
+                    </Link>
+                  </li>
+                  <li>
+                    <Link smooth to="/#service" onClick={() => setIsDropdownOpen(false)}>
+                      Services
+                    </Link>
+                  </li>
+                  <li>
+                    <Link smooth to="/#client-feedback" onClick={() => setIsDropdownOpen(false)}>
+                      Client Feedbacks
+                    </Link>
+                  </li>
+                </ul>
+              )}
+            </li>
 
             <li>
               <Link
@@ -238,9 +167,7 @@ const Header = () => {
           justify-content: space-between;
           align-items: center;
           transition: background-color 0.4s ease, padding 0.3s ease;
-        
           background: -webkit-linear-gradient(135deg, #66ffcca1 0%, #ffccff 100%);
-
           box-shadow: 0 0 20px rgba(244, 239, 239, 0.3);
           backdrop-filter: blur(10px);
         }
@@ -266,9 +193,10 @@ const Header = () => {
         .dropdown-toggle {
           color: white;
           text-decoration: none;
-          font-size: 1rem;
           font-weight: 500;
           transition: all 0.3s ease;
+          font-size: 0.9rem; /* Previously 1rem */
+          padding: 8px 12px;
         }
 
         .navbar ul li a:hover,
@@ -297,11 +225,16 @@ const Header = () => {
         .dropdown-menu li {
           padding: 10px 20px;
           cursor: pointer;
-          color: white;
           transition: background 0.3s ease;
         }
 
-        .dropdown-menu li:hover {
+        .dropdown-menu li a {
+          color: black;
+          text-decoration: none;
+          display: block;
+        }
+
+        .dropdown-menu li a:hover {
           background: rgba(255, 255, 255, 1);
         }
 
@@ -339,7 +272,7 @@ const Header = () => {
             flex-direction: column;
             align-items: center;
             display: none;
-            padding: 20px 0;
+            padding: 0;
           }
 
           .navbar.nav-open {
@@ -347,13 +280,70 @@ const Header = () => {
           }
 
           .navbar ul {
+            width: 100%;
             flex-direction: column;
-            gap: 20px;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+          }
+
+          .navbar ul li {
+            width: 100%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+          }
+
+          .navbar ul li:last-child {
+            border-bottom: none;
+          }
+
+          .navbar ul li a,
+          .dropdown-toggle {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: transparent;
+          }
+
+          .navbar ul li a:hover,
+          .dropdown-toggle:hover,
+          .navbar ul li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
           }
 
           .dropdown-menu {
             position: static;
             width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+            padding: 0;
+            margin: 0;
+            box-shadow: none;
+          }
+
+          .dropdown-menu li {
+            padding: 0;
+          }
+
+          .dropdown-menu li a {
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+          }
+
+          .dropdown-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+          }
+
+          .arrow {
+            float: right;
+            transform: translateY(2px);
           }
         }
       `}</style>

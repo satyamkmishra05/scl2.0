@@ -9,6 +9,13 @@
     transition: all .2s linear;
     text-decoration: none;
 }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
 
 html {
     font-size: 62.5%;
@@ -27,13 +34,13 @@ body {
 .section-head h1,
 .testimonials .section-header h2,
 .section-head-1 h4 {
-    margin: 2rem;
+    
     padding-top: 6rem;
-    display: inline-block;
-    font-size: 3.5rem;
+    display: inline-block; 
+    font-size: 2rem;
     color: #002e5f;
     position: relative;
-    letter-spacing: .2rem;
+    letter-spacing: .06rem;
 }
 
 .heading::before,
@@ -59,7 +66,7 @@ body {
     border-top: .4rem solid #00bfff;
     border-left: .4rem solid #00bfff;
 }
-
+.mt-3
 .heading::before,
 .clients .section-header h2::before,
 .section-head h1::before,
@@ -396,7 +403,6 @@ body {
     color: #333;
     padding: 1rem 0;
 }
-
 /***********Career css Newend */
 
 
@@ -834,11 +840,15 @@ body {
 
 .team .heading {
     color: #00bfff;
+    font-size: 2rem;
+    
 }
 
 .team .heading::before,
 .team .heading::after {
     border-color: #00bfff;
+    margin-right: -7px;
+    margin-left: -7px;
 }
 
 .team .row {
@@ -984,6 +994,7 @@ body {
     height: auto;
     flex: 50%;
     text-align: left;
+  
 }
 
 .contact-form-txt {
@@ -998,18 +1009,6 @@ body {
     padding: 15px;
 }
 
-.contact-form-email {
-    margin-left: 2rem;
-    width: 95%;
-    height: 40px;
-    color: #000;
-    border: 1px solid #bcbcbc;
-    border-radius: 50px;
-    outline: none;
-    margin-bottom: 20px;
-    padding: 15px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
 
 .contact-form-txt::placeholder {
     color: #aaa;
@@ -1019,42 +1018,6 @@ body {
 .contact-form-email::placeholder {
     color: #aaa;
     font-size: 1.5rem;
-}
-
-.contact-form-txtarea {
-    margin-left: 2rem;
-    width: 95%;
-    height: 130px;
-    color: #000;
-    border: 1px solid #bcbcbc;
-    border-radius: 10px;
-    outline: none;
-    margin-bottom: 20px;
-    padding: 15px;
-    font-family: 'Poppins', sans-serif;
-}
-
-.contact-form-txtarea::placeholder {
-    color: #aaa;
-    font-size: 1.5rem;
-}
-
-.contact-form-btn {
-    margin-left: 2rem;
-    outline: none;
-    border: none;
-    border-radius: 5rem;
-    background: white;
-    border-style: groove;
-    border-color: #002e5f;
-    font-size: 1.5rem;
-    cursor: pointer;
-    height: 3.5rem;
-    width: 15rem;
-    box-shadow: 0 .2rem .5rem rgba(0, 0, 0, .3);
-    justify-content: center;
-    display: block;
-    margin: 2rem auto;
 }
 
 .contact-form-btn:hover {
@@ -1076,6 +1039,62 @@ body {
     padding: 15px;
 }
 
+ .contact-form-btn {
+    margin-left: 2rem;
+    outline: none;
+    border: none;
+    border-radius: 5rem;
+    background: white;
+    border-style: groove;
+    border-color: #002e5f;
+    font-size: 1.5rem;
+    cursor: pointer;
+    height: 3.5rem;
+    width: 15rem;
+    box-shadow: 0 .2rem .5rem rgba(0, 0, 0, .3);
+    justify-content: center;
+    display: block;
+    margin: 2rem auto;
+} 
+
+ .contact-form-txtarea::placeholder {
+    color: #aaa;
+    font-size: 1.5rem;
+}
+
+.contact-form-txtarea {
+    margin-left: 2rem;
+    width: 95%;
+    height: 130px;
+    color: #000;
+    border: 1px solid #bcbcbc;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 20px;
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact-form-email {
+    margin-left: 2rem;
+    width: 95%;
+    height: 40px;
+    color: #000;
+    border: 1px solid #bcbcbc;
+    border-radius: 50px;
+    outline: none;
+    margin-bottom: 20px;
+    padding: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.contact-form-btn:hover {
+    letter-spacing: .1rem;
+    opacity: .9;
+    color: white;
+    background: #002e5f;
+}
 .contact-form-phone::placeholder {
     color: #aaa;
     font-size: 1.5rem;
@@ -1403,15 +1422,19 @@ body {
     .about {
         min-height: 38vh;
         width: 100vw;
-        margin-top: -3rem;
-        margin-bottom: -2rem;
+        /* margin-top: -3rem;
+        margin-bottom: -2rem; */
         top: -2rem;
         text-align: center;
         position: relative;
         overflow: hidden;
         line-height: 6rem;
+      
     }
-
+    .about .heading{
+      font-size: 2rem;;
+      
+    }
     .about .row {
         line-height: 2rem;
         display: flex;
@@ -1428,6 +1451,7 @@ body {
         font-size: 2rem;
         color: var(--color);
     }
+    
 
     .about .row .content p {
         font-size: 1.3rem;
@@ -1789,6 +1813,9 @@ body {
 .navbar.nav-open {
   display: flex !important;   
 }
+.about .btn{
+  margin-top: 2rem;
+}
 
 .about .btn:hover{
     background: #002e5f;
@@ -1814,6 +1841,8 @@ body {
   width: 100%;
   height: 120px; 
   overflow: hidden;
+  margin-top: -1rem;
+  margin-bottom: -1rem;
 }
 
 .client-track {
@@ -1821,6 +1850,7 @@ body {
   align-items: center;   
   height: 100%;
   animation: scroll 20s linear infinite;
+  
 }
 
 .client-logo {
@@ -2196,6 +2226,7 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   box-sizing: border-box;
+
 }
 
 /* ---------- MAP BOX ---------- */
@@ -2270,6 +2301,7 @@ body {
   box-sizing: border-box;
   cursor: pointer;
   font-family: 'Poppins', sans-serif;
+  margin-left: -1px;
 }
 
 /* ---------- 3D Hover and Focus Effects ---------- */
@@ -2428,6 +2460,7 @@ body {
   font-size: 2.8rem;
   font-weight: 700;
   color: #1f306a;
+  margin-top: -20rem;
   margin-bottom: 40px;
   text-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
@@ -3017,7 +3050,7 @@ body {
   padding: 12px 0;
   margin-top: 30px;
   text-align: center;
-  font-size: 18px;
+  font-size: 13px;
 }
 
 

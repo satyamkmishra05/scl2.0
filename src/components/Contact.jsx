@@ -71,6 +71,7 @@ const Contact = () => {
               required
             />
             <textarea
+            type="msg"
               name="message"     
               placeholder="Your Message"
               className="contact-form-txtarea"
