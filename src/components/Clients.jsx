@@ -3,7 +3,7 @@ import React from "react";
 // images import
 import tataCapital from "../images/TataCapital.jpg";
 import godrejCapital from "../images/GodrejCapital.jpg";
-import hdfcErgo from "../images/hdfcErgo.jpg";
+import hdfcErgo from "../images/HdfcERGO.jpg";
 import kloudRack from "../images/kloudRack.jpg";
 import kollect from "../images/kollect.jpg"
 
